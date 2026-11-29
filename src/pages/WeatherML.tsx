@@ -35,7 +35,23 @@ function WeatherML() {
         The Hedge Expert Ensemble achieved an umbrella prediction
         accuracy of 93.2% and an F1-score of 0.745.
       </p>
+      <h2>Source Code & Implementation</h2>
 
+      <p>
+        Explore the Python Jupyter Notebook containing the
+        online machine learning implementation and experiments.
+      </p>
+
+      <a
+        href="https://github.com/fks0057/Online-ML/blob/main/AI543_Final%20Projcet%20Code%20(weather)_Yu-Yu%20Chiang.ipynb"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="github-link"
+      >
+        View Jupyter Notebook on GitHub ↗
+      </a>
+
+      
       <Link to="/" className="back-link">
         ← Return to Projects
       </Link>
