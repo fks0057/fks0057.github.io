@@ -9,9 +9,12 @@
 
 /* Home */
 .home img {
-  max-width: 100%;
+  display: block;
+  width: 200px;
+  max-width: 30%;
   height: auto;
-  margin: 20px 0;
+  margin-left: 0;
+  margin-right: auto;
 }
 
 h1 {
@@ -130,4 +133,57 @@ p {
 .github-link:hover {
   background-color: #1d4ed8;
   color: white;
+}
+.home img {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.hero-image {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.hero-image img {
+  display: block;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Light Mode */
+.portfolio-theme {
+  --page-bg: #ffffff;
+  --text-color: #222222;
+  --heading-color: #2563eb;
+}
+
+/* Dark Mode */
+.portfolio-theme.portfolio-dark {
+  --page-bg: #121826;
+  --text-color: #f1f5f9;
+  --heading-color: #60a5fa;
+}
+
+/* Apply theme colors */
+.portfolio-theme {
+  background-color: var(--page-bg);
+  color: var(--text-color);
+}
+
+.portfolio-theme p,
+.portfolio-theme span,
+.portfolio-theme li,
+.portfolio-theme strong,
+.portfolio-theme small {
+  color: var(--text-color);
+}
+
+.portfolio-theme h1,
+.portfolio-theme h2,
+.portfolio-theme h3 {
+  color: var(--heading-color);
 }
