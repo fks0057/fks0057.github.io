@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import HeadImg from "../assets/capybara.JPG";
 
@@ -19,7 +19,60 @@ function scrollToSection(sectionId: string) {
 export default function Home() {
   const [filter, setFilter] = useState<Category>("All");
   const [dark, setDark] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   const filtered = projects.filter(p => filter === "All" || p.category === filter);
+
+useEffect(() => {
+  const sectionIds = [
+    "home",
+    "projects",
+    "about",
+    "experience",
+    "skills",
+    "education",
+    "contact",
+  ];
+
+  const updateActiveSection = () => {
+    // Account for the sticky navigation bar.
+    const offset = 130;
+
+    let current = "home";
+
+    for (const id of sectionIds) {
+      const section = document.getElementById(id);
+
+      if (section && section.getBoundingClientRect().top <= offset) {
+        current = id;
+      }
+    }
+
+    // Highlight the final section at the bottom of the page.
+    const atBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 5;
+
+    if (atBottom) {
+      current = "contact";
+    }
+
+    setActiveSection(current);
+  };
+
+  window.addEventListener("scroll", updateActiveSection, {
+    passive: true,
+  });
+
+  window.addEventListener("resize", updateActiveSection);
+
+  updateActiveSection();
+
+  return () => {
+    window.removeEventListener("scroll", updateActiveSection);
+    window.removeEventListener("resize", updateActiveSection);
+  };
+  }, []);
+
 
   return (
     <div className={`portfolio-theme${dark ? " portfolio-dark" : ""}`}>
@@ -30,6 +83,7 @@ export default function Home() {
           </button>
           <div className="nav-links">
             {[
+              { label: "Top", id: "home" },
               { label: "Projects", id: "projects" },
               { label: "About", id: "about" },
               { label: "Experience", id: "experience" },
@@ -37,14 +91,17 @@ export default function Home() {
               { label: "Education", id: "education" },
               { label: "Contact", id: "contact" },
             ].map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className="nav-scroll-link"
-                onClick={() => scrollToSection(item.id)}
-              >
-                {item.label}
-              </button>
+          <button
+            key={item.id}
+            type="button"
+            className={`nav-scroll-link ${
+              activeSection === item.id ? "nav-active" : ""
+            }`}
+            aria-current={activeSection === item.id ? "location" : undefined}
+            onClick={() => scrollToSection(item.id)}
+          >
+            {item.label}
+          </button>
             ))}
           </div>
 
@@ -52,45 +109,86 @@ export default function Home() {
       </header>
 
       <main id="main-content" className="site-main">
-        <section className="hero-section" id="home">
-          
-          <div className="hero-copy">
-            
-            <h1>Yu-Yu Chiang's Portfolio</h1>
-            <p className="eyebrow">Software engineering · M.Eng. Computer Science</p>
-            <p className="hero-description">I build software and machine learning systems, with interests in full-stack development, data-driven applications, and practical problem solving.</p>
-            <div className="hero-actions">
-              <button
-                type="button"
-                className="primary-action"
-                onClick={() => scrollToSection("projects")}
-              >
-                Explore my work ↗
-              </button>
-              <a className="secondary-action" href="https://github.com/fks0057" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
-            </div>
-            <div className="tracks"><span>Full-stack</span><span>Machine learning</span><span>Computer graphics</span></div>
-          </div>
+
+      <section className="hero-section" id="home">
+
+        {/* Left: Personal Introduction */}
+
+
+        {/* Right: Capybara + Quick Facts */}
+        <div className="hero-media">
+
           <div className="hero-image">
             <img
               src={HeadImg}
               alt="Capybara portrait used on Yu-Yu Chiang's portfolio"
             />
           </div>
-        </section>
 
-        <div className="quick-facts" aria-label="At a glance">
-          <div><strong>Oregon State</strong><small>University</small></div>
-          <div><strong>M.Eng.</strong><small>Computer Science</small></div>
-          <div><strong>4 projects</strong><small>Selected work</small></div>
-          <div><strong>React · Python</strong><small>Core technologies</small></div>
+          <div className="quick-facts" aria-label="At a glance">
+            <div>
+              <strong>Oregon State</strong>
+              <small>University</small>
+            </div>
+
+            <div>
+              <strong>M.Eng.</strong>
+              <small>Computer Science</small>
+            </div>
+
+            <div>
+              <strong>4 projects</strong>
+              <small>Selected work</small>
+            </div>
+
+            <div>
+              <strong>React · Python</strong>
+              <small>Core technologies</small>
+            </div>
+          </div>
+
         </div>
 
+                <div className="hero-copy">
+
+
+          <h1>Yu-Yu Chiang</h1>
+
+          <p className="hero-description">
+            I build software and machine learning systems,
+            with interests in full-stack development,
+            data-driven applications, and practical problem solving.
+          </p>
+
+          <div className="hero-actions">
+
+            <a
+              className="secondary-action"
+              href="https://github.com/fks0057"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub profile ↗
+            </a>
+          </div>
+
+          <div className="tracks">
+            <span> Full-stack  | </span>
+            <span> Machine learning  | </span>
+            <span> Computer graphics </span>
+          </div>
+        </div>
+
+      </section>
+
+
+
+        <hr className="section-divider" />
         <section className="site-section" id="projects">
           <h2 className="section-number-title">
             01 / Selected Work
           </h2>
-          <hr className="section-divider" />
+          
           <div className="project-filters" role="group" aria-label="Filter projects">
             {(["All", "Software", "AI/ML", "Graphics"] as Category[]).map(category =>
               <button key={category} type="button" aria-pressed={filter === category} onClick={() => setFilter(category)}>{category}</button>
@@ -110,44 +208,27 @@ export default function Home() {
             ))}
           </div>
         </section>
-        <button
-          type="button"
-          className="section-home-button"
-          onClick={() => scrollToSection("home")}
-        >
-          Home ↑
-        </button>
+        <hr className="section-divider" />
         <section className="site-section about-section" id="about">
           <h2 className="section-number-title">
             02 / About
           </h2>
-          <hr className="section-divider" />
+          
           <h2>Engineering with purpose.</h2>
           <p>I am a Computer Science graduate student at Oregon State University. I enjoy connecting algorithms, software architecture, and usable interfaces to build projects that solve practical problems.</p>
           <blockquote>Understand the problem. Build thoughtfully. Test what matters.</blockquote>
         </section>
-        <button
-          type="button"
-          className="section-home-button"
-          onClick={() => scrollToSection("home")}
-        >
-          Home ↑
-        </button>
+
         <section className="site-section" id="experience">
+        <hr className="section-divider" />
           {/* Experience */}
           <h2 className="section-number-title">
             03 / Experience
           </h2>
-          <hr className="section-divider" />
-          <div className="timeline-item"><span>Graduate work</span><div><h3>Oregon State University</h3><p>Software engineering, machine learning, computer graphics, and systems projects. Add verified work experience here as your portfolio develops.</p></div></div>
+          
+          <div className="timeline-item"><span>Graduate work</span><div><h3>● Oregon State University</h3><p>Software engineering, machine learning, computer graphics, and systems projects. Add verified work experience here as your portfolio develops.</p></div></div>
         </section>
-        <button
-          type="button"
-          className="section-home-button"
-          onClick={() => scrollToSection("home")}
-        >
-          Home ↑
-        </button>
+
         <section className="site-section" id="skills">
           {/* Skills */}
           <h2 className="section-number-title">
@@ -155,34 +236,22 @@ export default function Home() {
           </h2>
           <hr className="section-divider" /><h2>Technical skills</h2>
           <div className="skills-grid">
-            <div><h3>Languages</h3><p>Python · C++ · Java · TypeScript · JavaScript · SQL</p></div>
-            <div><h3>Web & APIs</h3><p>React · Vite · FastAPI · REST APIs</p></div>
-            <div><h3>Data & ML</h3><p>MySQL · SQLAlchemy · scikit-learn · Pandas</p></div>
-            <div><h3>Tools</h3><p>Docker · Docker Compose · Git · GitHub · OpenGL</p></div>
+            <div><h3>● Languages</h3><p>Python · C++ · Java · TypeScript · JavaScript · SQL</p></div>
+            <div><h3>● Web & APIs</h3><p>React · Vite · FastAPI · REST APIs</p></div>
+            <div><h3>● Data & ML</h3><p>MySQL · SQLAlchemy · scikit-learn · Pandas</p></div>
+            <div><h3>● Tools</h3><p>Docker · Docker Compose · Git · GitHub · OpenGL</p></div>
           </div>
         </section>
-        <button
-          type="button"
-          className="section-home-button"
-          onClick={() => scrollToSection("home")}
-        >
-          Home ↑
-        </button>
+        <hr className="section-divider" />
         <section className="site-section" id="education">
           {/* Education */}
           <h2 className="section-number-title">
             05 / Education
           </h2>
-          <hr className="section-divider" /><h2>Academic background</h2>
-          <div className="education-card"><h3>Oregon State University</h3><p>Master of Engineering in Computer Science</p></div>
+          <h2>Academic background</h2>
+          <div className="education-card"><h3>● Oregon State University</h3><p>Master of Engineering in Computer Science</p></div>
         </section>
-        <button
-          type="button"
-          className="section-home-button"
-          onClick={() => scrollToSection("home")}
-        >
-          Home ↑
-        </button>
+        <hr className="section-divider" />
         <section className="site-section" id="contact">
           <h2>Let's connect.</h2>
           <p>Interested in software engineering and AI/ML opportunities.</p>

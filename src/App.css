@@ -17,28 +17,148 @@ body {
 }
 
 /* Home */
-.home img {
+
+/* ==================================
+   HERO SECTION
+================================== */
+
+/* Left: Introduction
+   Right: Capybara + Quick Facts */
+.portfolio-theme .hero-section {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.15fr);
+  align-items: center;
+  gap: 40px;
+  padding: 60px 0;
+}
+
+/* Introduction */
+.hero-copy {
+  min-width: 0;
+  text-align: left;
+}
+
+/* Capybara + Quick Facts */
+.hero-media {
+  display: grid;
+  grid-template-columns:
+    200px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* Capybara */
+.hero-media .hero-image {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.hero-media .hero-image img {
   display: block;
   width: 200px;
-  max-width: 30%;
+  max-width: 100%;
   height: auto;
-  margin-left: 0;
-  margin-right: auto;
+  border-radius: 12px;
+  object-fit: contain;
 }
 
-h1 {
-  color: #2563eb;
-  font-size: 60px;
-  font-weight: bold;
+/* Quick Facts Container */
+.portfolio-theme .hero-media .quick-facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  min-width: 0;
+  background: transparent;
+  padding: 0;
 }
 
-h2 {
-  color: #2563eb;
+/* Each Fact Card */
+.portfolio-theme .hero-media .quick-facts > div {
+  min-width: 0;
+  padding: 14px 16px;
+
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
 }
 
-p {
-  color: #222222;
+/* Fact Title */
+.hero-media .quick-facts strong {
+  display: block;
   font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Fact Description */
+.hero-media .quick-facts small {
+  display: block;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .portfolio-theme .hero-section {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero-media {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .hero-media {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-media .hero-image img {
+    width: 180px;
+  }
+
+  .portfolio-theme .hero-section {
+    padding: 32px 0;
+  }
+}
+
+
+/* Home Button at the End of Each Section */
+.portfolio-theme .section-home-button {
+  display: block;
+  margin: 32px 0 0 auto;
+  padding: 10px 20px;
+
+  background-color: #1e3a8a; /* Dark blue */
+  color: #ffffff;            /* White text */
+
+  border: 2px solid #2563eb;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+/* Hover effect */
+.portfolio-theme .section-home-button:hover {
+  background-color: #2563eb;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Keyboard accessibility */
+.portfolio-theme .section-home-button:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
 }
 
 /* Project Cards */
@@ -54,22 +174,7 @@ p {
   margin-top: 24px;
 }
 
-.project-card {
-  display: block;
-  padding: 24px;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  text-decoration: none;
-  text-align: left;
-  color: #222222;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
 
-.project-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-}
 
 .project-tech {
   color: #64748b;
@@ -143,31 +248,12 @@ p {
   background-color: #1d4ed8;
   color: white;
 }
-.home img {
-  width: 200px;
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-.hero-image {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-}
-
-.hero-image img {
-  display: block;
-  width: 200px;
-  max-width: 100%;
-  height: auto;
-}
 
 
 /* ===== LIGHT MODE ===== */
 .portfolio-theme {
   --page-bg: #ffffff;
-  --card-bg: #f8fafc;
+  --card-bg: #f7f6fe;
   --text-color: #222222;
   --heading-color: #2563eb;
   --border-color: #e2e8f0;
@@ -291,6 +377,30 @@ p {
   flex-wrap: wrap;
 }
 
+/* Sticky Navigation Bar */
+.portfolio-theme .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  width: 100%;
+  background-color: var(--page-bg);
+
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Navigation Bar spacing */
+.site-nav {
+  padding: 12px 0;
+}
+
+/* Prevent section headings from hiding behind Navbar */
+.site-section,
+.hero-section {
+  scroll-margin-top: 100px;
+}
+
 .section-number-title {
   font-size: 36px;
   font-weight: 800;
@@ -326,6 +436,32 @@ p {
   background-color: #2563eb;
   color: #ffffff;
 }
+
+
+/* Active navigation button - Light Mode */
+.portfolio-theme .nav-scroll-link.nav-active {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: 2px solid #1e40af;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+/* Active navigation button - Dark Mode */
+.portfolio-theme.portfolio-dark .nav-scroll-link.nav-active {
+  background-color: #60a5fa;
+  color: #121826;
+  border-color: #93c5fd;
+}
+
+/* Smooth transition */
+.portfolio-theme .nav-scroll-link {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
 
 /* Project Card Borders */
 .portfolio-theme .portfolio-card {
