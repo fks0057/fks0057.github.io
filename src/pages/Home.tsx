@@ -55,8 +55,9 @@ export default function Home() {
         <section className="hero-section" id="home">
           
           <div className="hero-copy">
+            
+            <h1>Yu-Yu Chiang's Portfolio</h1>
             <p className="eyebrow">Software engineering · M.Eng. Computer Science</p>
-            <h1>Yu-Yu Chiang</h1>
             <p className="hero-description">I build software and machine learning systems, with interests in full-stack development, data-driven applications, and practical problem solving.</p>
             <div className="hero-actions">
               <button
@@ -86,7 +87,10 @@ export default function Home() {
         </div>
 
         <section className="site-section" id="projects">
-          <p className="eyebrow">01 / Selected work</p><h2>Projects</h2>
+          <h2 className="section-number-title">
+            01 / Selected Work
+          </h2>
+          <hr className="section-divider" />
           <div className="project-filters" role="group" aria-label="Filter projects">
             {(["All", "Software", "AI/ML", "Graphics"] as Category[]).map(category =>
               <button key={category} type="button" aria-pressed={filter === category} onClick={() => setFilter(category)}>{category}</button>
@@ -108,18 +112,30 @@ export default function Home() {
         </section>
 
         <section className="site-section about-section" id="about">
-          <p className="eyebrow">02 / About</p><h2>Engineering with purpose.</h2>
+          <h2 className="section-number-title">
+            02 / About
+          </h2>
+          <hr className="section-divider" />
+          <h2>Engineering with purpose.</h2>
           <p>I am a Computer Science graduate student at Oregon State University. I enjoy connecting algorithms, software architecture, and usable interfaces to build projects that solve practical problems.</p>
           <blockquote>Understand the problem. Build thoughtfully. Test what matters.</blockquote>
         </section>
 
         <section className="site-section" id="experience">
-          <p className="eyebrow">03 / Experience</p><h2>Experience & projects</h2>
+          {/* Experience */}
+          <h2 className="section-number-title">
+            03 / Experience
+          </h2>
+          <hr className="section-divider" />
           <div className="timeline-item"><span>Graduate work</span><div><h3>Oregon State University</h3><p>Software engineering, machine learning, computer graphics, and systems projects. Add verified work experience here as your portfolio develops.</p></div></div>
         </section>
 
         <section className="site-section" id="skills">
-          <p className="eyebrow">04 / Toolkit</p><h2>Technical skills</h2>
+          {/* Skills */}
+          <h2 className="section-number-title">
+            04 / Toolkit
+          </h2>
+          <hr className="section-divider" /><h2>Technical skills</h2>
           <div className="skills-grid">
             <div><h3>Languages</h3><p>Python · C++ · Java · TypeScript · JavaScript · SQL</p></div>
             <div><h3>Web & APIs</h3><p>React · Vite · FastAPI · REST APIs</p></div>
@@ -129,12 +145,16 @@ export default function Home() {
         </section>
 
         <section className="site-section" id="education">
-          <p className="eyebrow">05 / Education</p><h2>Academic background</h2>
+          {/* Education */}
+          <h2 className="section-number-title">
+            05 / Education
+          </h2>
+          <hr className="section-divider" /><h2>Academic background</h2>
           <div className="education-card"><h3>Oregon State University</h3><p>Master of Engineering in Computer Science</p></div>
         </section>
 
         <section className="site-section" id="contact">
-          <p className="eyebrow">06 / Contact</p><h2>Let's connect.</h2>
+          <h2>Let's connect.</h2>
           <p>Interested in software engineering and AI/ML opportunities.</p>
           <a className="secondary-action" href="https://github.com/fks0057" target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a>
         </section>

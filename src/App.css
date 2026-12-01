@@ -19,7 +19,7 @@
 
 h1 {
   color: #2563eb;
-  font-size: 32px;
+  font-size: 60px;
   font-weight: bold;
 }
 
@@ -186,4 +186,47 @@ p {
 .portfolio-theme h2,
 .portfolio-theme h3 {
   color: var(--heading-color);
+}
+
+/* Navigation Bar */
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 20px;
+}
+
+/* Dark / Light Mode - Left */
+.theme-toggle {
+  order: 0;
+  margin-right: auto;
+  flex-shrink: 0;
+}
+
+/* Navigation Links - Right */
+.nav-links {
+  order: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.section-number-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: #2563eb;
+
+  /* Rounded rectangle */
+  border: 2px solid #2563eb;
+  border-radius: 15px;
+
+  /* Inner spacing */
+  padding: 16px 24px;
+
+  /* Layout */
+  text-align: left;
+  margin: 0 0 16px 0;
+  letter-spacing: 0.5px;
 }
