@@ -41,3 +41,4 @@ dist/
 *.sql
 *.sql.gz
 *.ibd
+workflow-backups/
