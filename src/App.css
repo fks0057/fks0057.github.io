@@ -1,10 +1,19 @@
 
+/* Full width application */
 #root {
   width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  width: 100%;
 }
 
 /* Home */
@@ -154,39 +163,108 @@ p {
   height: auto;
 }
 
-/* Light Mode */
+
+/* ===== LIGHT MODE ===== */
 .portfolio-theme {
   --page-bg: #ffffff;
+  --card-bg: #f8fafc;
   --text-color: #222222;
   --heading-color: #2563eb;
-}
+  --border-color: #e2e8f0;
 
-/* Dark Mode */
-.portfolio-theme.portfolio-dark {
-  --page-bg: #121826;
-  --text-color: #f1f5f9;
-  --heading-color: #60a5fa;
-}
-
-/* Apply theme colors */
-.portfolio-theme {
   background-color: var(--page-bg);
   color: var(--text-color);
+  min-height: 100vh;
+  width: 100%;
+  transition: background-color 0.25s, color 0.25s;
 }
 
-.portfolio-theme p,
-.portfolio-theme span,
-.portfolio-theme li,
-.portfolio-theme strong,
-.portfolio-theme small {
+/* ===== DARK MODE ===== */
+.portfolio-theme.portfolio-dark {
+  --page-bg: #121826;
+  --card-bg: #1e293b;
+  --text-color: #f1f5f9;
+  --heading-color: #60a5fa;
+  --border-color: #334155;
+}
+
+/* Main page sections */
+.portfolio-theme .site-header,
+.portfolio-theme .site-main,
+.portfolio-theme .hero-section,
+.portfolio-theme .site-section,
+.portfolio-theme .site-footer {
+  background-color: var(--page-bg);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+/* Cards and information blocks */
+.portfolio-theme .portfolio-card,
+.portfolio-theme .project-card,
+.portfolio-theme .education-card,
+.portfolio-theme .skills-grid > div,
+.portfolio-theme .timeline-item,
+.portfolio-theme .quick-facts,
+.portfolio-theme .project-art {
+  background-color: var(--card-bg);
+  border-color: var(--border-color);
   color: var(--text-color);
 }
 
+/* Main text */
+.portfolio-theme p,
+.portfolio-theme li,
+.portfolio-theme span,
+.portfolio-theme strong,
+.portfolio-theme small,
+.portfolio-theme blockquote {
+  color: var(--text-color);
+}
+
+/* Headings */
 .portfolio-theme h1,
 .portfolio-theme h2,
 .portfolio-theme h3 {
   color: var(--heading-color);
 }
+
+/* Navigation */
+.portfolio-theme .nav-scroll-link,
+.portfolio-theme .theme-toggle {
+  color: var(--text-color);
+}
+
+/* Keep section titles and rounded borders in sync */
+.portfolio-theme .section-number-title {
+  color: var(--heading-color);
+  border-color: var(--heading-color);
+}
+
+.portfolio-theme .section-divider {
+  background-color: var(--heading-color);
+}
+
+/* Project filters */
+.portfolio-theme .project-filters button {
+  color: var(--text-color);
+  border-color: var(--border-color);
+  background-color: var(--card-bg);
+}
+
+.portfolio-theme .project-filters button[aria-pressed="true"] {
+  background-color: var(--heading-color);
+  color: #ffffff;
+}
+
+/* Responsive content width */
+.portfolio-theme .site-main,
+.portfolio-theme .site-nav {
+  width: min(100% - 48px, 1200px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
 
 /* Navigation Bar */
 .site-nav {
@@ -229,4 +307,63 @@ p {
   text-align: left;
   margin: 0 0 16px 0;
   letter-spacing: 0.5px;
+}
+
+/* Dark Mode - Navigation Buttons */
+.portfolio-theme.portfolio-dark .nav-scroll-link,
+.portfolio-theme.portfolio-dark .theme-toggle {
+  background-color: #1e3a8a; /* Dark blue */
+  color: #ffffff;            /* White text */
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+/* Hover effect */
+.portfolio-theme.portfolio-dark .nav-scroll-link:hover,
+.portfolio-theme.portfolio-dark .theme-toggle:hover {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+/* Project Card Borders */
+.portfolio-theme .portfolio-card {
+  border: 2px solid #2563eb;
+  border-radius: 15px;
+  padding: 24px;
+  background-color: var(--card-bg);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Dark Mode */
+.portfolio-theme.portfolio-dark .portfolio-card {
+  border-color: #60a5fa;
+}
+
+/* Hover Effect */
+.portfolio-theme .portfolio-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+}
+
+/* Project Cards: 2 cards per row */
+.portfolio-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+/* Make cards fill their grid cells */
+.portfolio-project-grid .portfolio-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Mobile: 1 card per row */
+@media (max-width: 650px) {
+  .portfolio-project-grid {
+    grid-template-columns: 1fr;
+  }
 }

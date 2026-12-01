@@ -110,7 +110,13 @@ export default function Home() {
             ))}
           </div>
         </section>
-
+        <button
+          type="button"
+          className="section-home-button"
+          onClick={() => scrollToSection("home")}
+        >
+          Home ↑
+        </button>
         <section className="site-section about-section" id="about">
           <h2 className="section-number-title">
             02 / About
@@ -120,7 +126,13 @@ export default function Home() {
           <p>I am a Computer Science graduate student at Oregon State University. I enjoy connecting algorithms, software architecture, and usable interfaces to build projects that solve practical problems.</p>
           <blockquote>Understand the problem. Build thoughtfully. Test what matters.</blockquote>
         </section>
-
+        <button
+          type="button"
+          className="section-home-button"
+          onClick={() => scrollToSection("home")}
+        >
+          Home ↑
+        </button>
         <section className="site-section" id="experience">
           {/* Experience */}
           <h2 className="section-number-title">
@@ -129,7 +141,13 @@ export default function Home() {
           <hr className="section-divider" />
           <div className="timeline-item"><span>Graduate work</span><div><h3>Oregon State University</h3><p>Software engineering, machine learning, computer graphics, and systems projects. Add verified work experience here as your portfolio develops.</p></div></div>
         </section>
-
+        <button
+          type="button"
+          className="section-home-button"
+          onClick={() => scrollToSection("home")}
+        >
+          Home ↑
+        </button>
         <section className="site-section" id="skills">
           {/* Skills */}
           <h2 className="section-number-title">
@@ -143,7 +161,13 @@ export default function Home() {
             <div><h3>Tools</h3><p>Docker · Docker Compose · Git · GitHub · OpenGL</p></div>
           </div>
         </section>
-
+        <button
+          type="button"
+          className="section-home-button"
+          onClick={() => scrollToSection("home")}
+        >
+          Home ↑
+        </button>
         <section className="site-section" id="education">
           {/* Education */}
           <h2 className="section-number-title">
@@ -152,7 +176,13 @@ export default function Home() {
           <hr className="section-divider" /><h2>Academic background</h2>
           <div className="education-card"><h3>Oregon State University</h3><p>Master of Engineering in Computer Science</p></div>
         </section>
-
+        <button
+          type="button"
+          className="section-home-button"
+          onClick={() => scrollToSection("home")}
+        >
+          Home ↑
+        </button>
         <section className="site-section" id="contact">
           <h2>Let's connect.</h2>
           <p>Interested in software engineering and AI/ML opportunities.</p>
