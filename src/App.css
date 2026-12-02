@@ -398,322 +398,169 @@ body {
   color: #ffffff;
 }
 
-/* Responsive content width */
+/* ===== Layout & Navbar ===== */
 .portfolio-theme .site-main,
 .portfolio-theme .site-nav {
   width: min(100% - 48px, 1200px);
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline: auto;
 }
 
-
-/* Navigation Bar */
-.site-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  gap: 20px;
-}
-
-/* Dark / Light Mode - Left */
-.theme-toggle {
-  order: 0;
-  margin-right: auto;
-  flex-shrink: 0;
-}
-
-/* Navigation Links - Right */
-.nav-links {
-  order: 1;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-/* Sticky Navigation Bar */
 .portfolio-theme .site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
-
   width: 100%;
-  background-color: var(--page-bg);
-
+  background: var(--page-bg);
   border-bottom: 1px solid var(--border-color);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-/* Navigation Bar spacing */
-.site-nav {
+.portfolio-theme .site-nav {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(4px, 1vw, 20px);
   padding: 12px 0;
 }
 
-/* Prevent section headings from hiding behind Navbar */
-.site-section,
-.hero-section {
-  scroll-margin-top: 100px;
-}
-
-.section-number-title {
-  font-size: 36px;
-  font-weight: 800;
+.portfolio-theme .theme-toggle {
+  order: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  margin-right: auto;
+  flex-shrink: 0;
+  background: #ffffff;
   color: #2563eb;
-
-  /* Rounded rectangle */
-  border: 2px solid #2563eb;
-  border-radius: 15px;
-
-  /* Inner spacing */
-  padding: 16px 24px;
-
-  /* Layout */
-  text-align: left;
-  margin: 0 0 16px 0;
-  letter-spacing: 0.5px;
-}
-
-/* Dark Mode - Navigation Buttons */
-.portfolio-theme.portfolio-dark .nav-scroll-link,
-.portfolio-theme.portfolio-dark .theme-toggle {
-  background-color: #1e3a8a; /* Dark blue */
-  color: #ffffff;            /* White text */
   border: 1px solid #2563eb;
-  border-radius: 8px;
-  padding: 8px 12px;
+  border-radius: 10px;
   cursor: pointer;
 }
 
-/* Hover effect */
-.portfolio-theme.portfolio-dark .nav-scroll-link:hover,
-.portfolio-theme.portfolio-dark .theme-toggle:hover {
-  background-color: #2563eb;
-  color: #ffffff;
+.portfolio-theme .theme-toggle:hover { background: #dbeafe; }
+.portfolio-theme .theme-toggle svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+.portfolio-theme .nav-links {
+  order: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: clamp(3px, 0.8vw, 16px);
+  min-width: 0;
 }
 
+.portfolio-theme .nav-scroll-link {
+  font-size: clamp(9px, 1vw, 14px);
+  padding: clamp(4px, 0.6vw, 8px) clamp(4px, 0.8vw, 12px);
+  color: var(--text-color);
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
 
-/* Active navigation button - Light Mode */
 .portfolio-theme .nav-scroll-link.nav-active {
-  background-color: #2563eb;
+  background: #2563eb;
   color: #ffffff;
   border: 2px solid #1e40af;
   border-radius: 8px;
   font-weight: 700;
 }
 
-/* Active navigation button - Dark Mode */
+.portfolio-theme.portfolio-dark .nav-scroll-link,
+.portfolio-theme.portfolio-dark .theme-toggle {
+  background: #1e3a8a;
+  color: #ffffff;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+}
+
+.portfolio-theme.portfolio-dark .nav-scroll-link:hover,
+.portfolio-theme.portfolio-dark .theme-toggle:hover { background: #2563eb; }
+
 .portfolio-theme.portfolio-dark .nav-scroll-link.nav-active {
-  background-color: #60a5fa;
+  background: #60a5fa;
   color: #121826;
   border-color: #93c5fd;
 }
 
+.portfolio-theme .mobile-menu-toggle { display: none; }
 
-/* ===== Responsive Navbar ===== */
+.site-section, .hero-section { scroll-margin-top: 100px; }
 
-/* Navbar container */
-.portfolio-theme .site-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  width: min(100% - 32px, 1200px);
-  margin: 0 auto;
-
-  gap: clamp(4px, 1vw, 20px);
-  flex-wrap: nowrap;
+.section-number-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: #2563eb;
+  border: 2px solid #2563eb;
+  border-radius: 15px;
+  padding: 16px 24px;
+  text-align: left;
+  margin: 0 0 16px;
+  letter-spacing: 0.5px;
 }
 
-/* Navigation links */
-.portfolio-theme .nav-links {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+/* Tablet & mobile: collapse the navigation into one menu icon. */
+@media (max-width: 1050px) {
+  .portfolio-theme .site-nav { gap: 12px; }
 
-  gap: clamp(3px, 0.8vw, 16px);
-  flex-wrap: nowrap;
-
-  min-width: 0;
-}
-
-/* All navbar buttons */
-.portfolio-theme .nav-scroll-link,
-.portfolio-theme .theme-toggle {
-  font-size: clamp(9px, 1vw, 14px);
-  padding: clamp(4px, 0.6vw, 8px)
-           clamp(4px, 0.8vw, 12px);
-
-  white-space: nowrap;
-  flex-shrink: 1;
-}
-
-/* Dark Mode button adjustments */
-.portfolio-theme.portfolio-dark .nav-scroll-link,
-.portfolio-theme.portfolio-dark .theme-toggle {
-  padding: clamp(4px, 0.6vw, 8px)
-           clamp(4px, 0.8vw, 12px);
-}
-
-/* Active button */
-.portfolio-theme .nav-scroll-link.nav-active {
-  white-space: nowrap;
-}
-
-/* Smaller screens */
-@media (max-width: 768px) {
-  .portfolio-theme .site-nav {
-    gap: 4px;
-    width: calc(100% - 16px);
-  }
-
-  .portfolio-theme .nav-links {
-    gap: 3px;
-  }
-
-  .portfolio-theme .nav-scroll-link,
-  .portfolio-theme .theme-toggle {
-    font-size: 10px;
-    padding: 5px 4px;
-  }
-}
-
-
-/* ==================================
-   RESPONSIVE NAVBAR MENU
-================================== */
-
-/* Desktop: Hide hamburger menu */
-.portfolio-theme .mobile-menu-toggle {
-  display: none;
-}
-
-/* Desktop: Keep navigation in one row */
-.portfolio-theme .nav-links {
-  flex-wrap: nowrap;
-}
-
-/* ==================================
-   TABLET & MOBILE
-================================== */
-
-@media (max-width: 768px) {
-
-  /* Navbar layout */
-  .portfolio-theme .site-nav {
-    display: flex;
-    position: relative;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: nowrap;
-    gap: 12px;
-  }
-
-  /* Hamburger button */
   .portfolio-theme .mobile-menu-toggle {
-    display: flex;
+    order: 2;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-
+    margin-left: auto;
     width: 42px;
     height: 42px;
     padding: 0;
-
-    margin-left: auto;
-    background-color: #1e3a8a;
+    flex-shrink: 0;
+    background: #1e3a8a;
     color: #ffffff;
-
     border: 1px solid #2563eb;
     border-radius: 8px;
-
     font-size: 25px;
     cursor: pointer;
-    order: 2;
   }
-/* Tablet and Mobile */
-@media (max-width: 1050px) {
-  .portfolio-theme .mobile-menu-toggle {
-    display: flex;
-  }
+
+  .portfolio-theme .mobile-menu-toggle:hover { background: #2563eb; }
 
   .portfolio-theme .nav-links {
     display: none;
-  }
-
-  .portfolio-theme .nav-links.nav-links-open {
-    display: flex;
-  }
-}
-
-/* Xperia 5 V and similar phones */
-@media (max-width: 400px) {
-  .portfolio-theme .site-nav {
-    width: calc(100% - 24px);
-  }
-
-  .portfolio-theme .theme-toggle,
-  .portfolio-theme .mobile-menu-toggle {
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-  }
-}
-  /* Collapsed menu */
-  .portfolio-theme .nav-links {
-    display: none;
-
     position: absolute;
     top: calc(100% + 8px);
     right: 0;
     z-index: 1100;
-
     width: min(260px, calc(100vw - 32px));
     box-sizing: border-box;
-
     padding: 12px;
-    background-color: var(--card-bg);
+    background: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: 12px;
-
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
   }
 
-  /* Expanded menu */
-  .portfolio-theme .nav-links.nav-links-open {
-    display: flex;
-  }
+  .portfolio-theme .nav-links.nav-links-open { display: flex; }
 
-  /* Menu items */
   .portfolio-theme .nav-links .nav-scroll-link {
     display: block;
     width: 100%;
     box-sizing: border-box;
-
     padding: 12px 14px;
     font-size: 14px;
     text-align: left;
-    white-space: nowrap;
-  }
-
-  /* Menu button hover */
-  .portfolio-theme .mobile-menu-toggle:hover {
-    background-color: #2563eb;
   }
 }
 
-
-/* Smooth transition */
-.portfolio-theme .nav-scroll-link {
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+/* Xperia 5 V and other narrow phones */
+@media (max-width: 400px) {
+  .portfolio-theme .site-nav { width: calc(100% - 24px); }
 }
-
 
 /* Project Card Borders */
 .portfolio-theme .portfolio-card {
@@ -733,51 +580,6 @@ body {
 .portfolio-theme .portfolio-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
-}
-
-/* ===== Theme Toggle Icon ===== */
-
-.portfolio-theme .theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 42px;
-  height: 42px;
-  padding: 0;
-
-  flex-shrink: 0;
-
-  border: 1px solid #2563eb;
-  border-radius: 10px;
-
-  background-color: #ffffff;
-  color: #2563eb;
-
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.portfolio-theme .theme-toggle:hover {
-  background-color: #dbeafe;
-}
-
-/* Dark Mode */
-.portfolio-theme.portfolio-dark .theme-toggle {
-  background-color: #1e3a8a;
-  color: #ffffff;
-  border-color: #60a5fa;
-}
-
-.portfolio-theme.portfolio-dark .theme-toggle:hover {
-  background-color: #2563eb;
-}
-
-/* Prevent icon from shrinking */
-.portfolio-theme .theme-toggle svg {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
 }
 
 /* Project Cards: 2 cards per row */
