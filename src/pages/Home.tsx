@@ -232,7 +232,7 @@ useEffect(() => {
         <section className="site-section" id="skills">
           {/* Skills */}
           <h2 className="section-number-title">
-            04 / Toolkit
+            04 / Technical skills
           </h2>
           <hr className="section-divider" /><h2>Technical skills</h2>
           <div className="skills-grid">

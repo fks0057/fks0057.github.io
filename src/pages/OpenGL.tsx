@@ -1,6 +1,6 @@
 
 import { Link } from "react-router";
-
+import VortexImg from "../assets/shaderfinal.png";
 export default function OpenGL() {
   return (
     <main className="project-detail">
@@ -32,8 +32,16 @@ export default function OpenGL() {
 
       <h2>Visual Demonstration</h2>
       <p>
-        Screenshots and video demonstrations will be
-        added to showcase rendering results.
+        <figure className="graphics-figure">
+          <img
+            src={VortexImg}
+            alt="OpenGL final project shader rendering"
+            className="graphics-screenshot"
+          />
+          <figcaption>
+            OpenGL Final Project — Rendering Result
+          </figcaption>
+        </figure>
       </p>
     </main>
   );
