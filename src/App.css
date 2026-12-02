@@ -646,7 +646,7 @@ body {
 }
 
 /* Xperia 5 V and similar phones */
-@media (max-width: 480px) {
+@media (max-width: 400px) {
   .portfolio-theme .site-nav {
     width: calc(100% - 24px);
   }
