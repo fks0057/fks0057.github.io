@@ -1,11 +1,11 @@
 
 /* Full width application */
-#root {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  text-align: left;
+:root {
+  font-family: Arial, sans-serif;
+  color: #222222;
+  background-color: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
 html,
@@ -212,13 +212,68 @@ body {
 /* Project Details */
 .project-detail {
   max-width: 900px;
+  min-height: 100vh;
   margin: 0 auto;
   padding: 30px 20px;
+
+  background-color: #ffffff;
+  color: #222222;
   text-align: left;
 }
 
-.project-detail h2 {
-  margin-top: 32px;
+/* Headings */
+.project-detail h1,
+.project-detail h2,
+.project-detail h3 {
+  color: #2563eb;
+}
+
+/* Paragraphs and other content */
+.project-detail p,
+.project-detail li,
+.project-detail strong,
+.project-detail span,
+.project-detail blockquote,
+.project-detail small {
+  color: #222222;
+}
+
+/* Links */
+.project-detail a {
+  color: #2563eb;
+}
+
+/* GitHub button */
+.project-detail a.github-link {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.project-detail a.github-link:hover {
+  background-color: #1d4ed8;
+  color: #ffffff;
+}
+
+/* OpenGL Final Project Screenshots */
+.graphics-figure {
+  margin: 24px 0;
+  text-align: center;
+}
+
+.graphics-screenshot {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  margin: 0 auto;
+  border: 2px solid #2563eb;
+  border-radius: 12px;
+}
+
+.graphics-figure figcaption {
+  margin-top: 10px;
+  color: #64748b;
+  font-size: 14px;
 }
 
 .back-link {
