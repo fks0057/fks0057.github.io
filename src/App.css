@@ -630,7 +630,34 @@ body {
     cursor: pointer;
     order: 2;
   }
+/* Tablet and Mobile */
+@media (max-width: 1050px) {
+  .portfolio-theme .mobile-menu-toggle {
+    display: flex;
+  }
 
+  .portfolio-theme .nav-links {
+    display: none;
+  }
+
+  .portfolio-theme .nav-links.nav-links-open {
+    display: flex;
+  }
+}
+
+/* Xperia 5 V and similar phones */
+@media (max-width: 480px) {
+  .portfolio-theme .site-nav {
+    width: calc(100% - 24px);
+  }
+
+  .portfolio-theme .theme-toggle,
+  .portfolio-theme .mobile-menu-toggle {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+}
   /* Collapsed menu */
   .portfolio-theme .nav-links {
     display: none;
