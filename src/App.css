@@ -509,6 +509,76 @@ body {
   border-color: #93c5fd;
 }
 
+
+/* ===== Responsive Navbar ===== */
+
+/* Navbar container */
+.portfolio-theme .site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: min(100% - 32px, 1200px);
+  margin: 0 auto;
+
+  gap: clamp(4px, 1vw, 20px);
+  flex-wrap: nowrap;
+}
+
+/* Navigation links */
+.portfolio-theme .nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: clamp(3px, 0.8vw, 16px);
+  flex-wrap: nowrap;
+
+  min-width: 0;
+}
+
+/* All navbar buttons */
+.portfolio-theme .nav-scroll-link,
+.portfolio-theme .theme-toggle {
+  font-size: clamp(9px, 1vw, 14px);
+  padding: clamp(4px, 0.6vw, 8px)
+           clamp(4px, 0.8vw, 12px);
+
+  white-space: nowrap;
+  flex-shrink: 1;
+}
+
+/* Dark Mode button adjustments */
+.portfolio-theme.portfolio-dark .nav-scroll-link,
+.portfolio-theme.portfolio-dark .theme-toggle {
+  padding: clamp(4px, 0.6vw, 8px)
+           clamp(4px, 0.8vw, 12px);
+}
+
+/* Active button */
+.portfolio-theme .nav-scroll-link.nav-active {
+  white-space: nowrap;
+}
+
+/* Smaller screens */
+@media (max-width: 768px) {
+  .portfolio-theme .site-nav {
+    gap: 4px;
+    width: calc(100% - 16px);
+  }
+
+  .portfolio-theme .nav-links {
+    gap: 3px;
+  }
+
+  .portfolio-theme .nav-scroll-link,
+  .portfolio-theme .theme-toggle {
+    font-size: 10px;
+    padding: 5px 4px;
+  }
+}
+
+
 /* Smooth transition */
 .portfolio-theme .nav-scroll-link {
   transition:
