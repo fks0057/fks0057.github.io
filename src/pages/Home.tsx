@@ -1,3 +1,4 @@
+import { Sun, Moon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import HeadImg from "../assets/capybara.JPG";
@@ -10,15 +11,17 @@ const projects: {title:string; description:string; tech:string; category:Exclude
   { title: "Document RAG System", description: "PDF upload, text extraction and chunking; retrieval capabilities are in development.", tech: "Python · FastAPI · PyMuPDF", category: "AI/ML", path: "/projects/rag", monogram: "RAG" },
   { title: "OpenGL Graphics", description: "GPU rendering and programmable shader-based visual effects.", tech: "OpenGL · GLSL · Rendering", category: "Graphics", path: "/projects/opengl", monogram: "GL" },
 ];
-function scrollToSection(sectionId: string) {
-  document.getElementById(sectionId)?.scrollIntoView({
+const scrollToSection = (id: string) => {
+  document.getElementById(id)?.scrollIntoView({
     behavior: "smooth",
-    block: "start",
   });
-}
+
+  setMenuOpen(false);
+};
 export default function Home() {
   const [filter, setFilter] = useState<Category>("All");
   const [dark, setDark] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const filtered = projects.filter(p => filter === "All" || p.category === filter);
 
@@ -78,10 +81,29 @@ useEffect(() => {
     <div className={`portfolio-theme${dark ? " portfolio-dark" : ""}`}>
       <header className="site-header">
         <nav className="site-nav" aria-label="Main navigation">
-          <button className="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed={dark} onClick={() => setDark(d => !d)}>
-            {dark ? "Light mode" : "Dark mode"}
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setDark(!dark)}
+            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+            title={dark ? "Light Mode" : "Dark Mode"}
+          >
+            {dark ? <Sun size={22} /> : <Moon size={22} />}
           </button>
-          <div className="nav-links">
+          <button
+          type="button"
+          className="mobile-menu-toggle"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="portfolio-nav-links"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
+          <div
+            id="portfolio-nav-links"
+            className={`nav-links${menuOpen ? " nav-links-open" : ""}`}
+          >
             {[
               { label: "Top", id: "home" },
               { label: "Projects", id: "projects" },
