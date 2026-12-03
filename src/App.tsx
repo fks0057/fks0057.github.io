@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { HashRouter, Routes, Route } from "react-router-dom";
