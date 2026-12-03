@@ -90,7 +90,7 @@ useEffect(() => {
           >
             {dark ? <Sun size={22} /> : <Moon size={22} />}
           </button>
-          <h2>Yu-Yu Chiang</h2>
+          <h2 className="nav-title">Yu-Yu Chiang</h2>
           <button
           type="button"
           className="mobile-menu-toggle"
@@ -129,8 +129,8 @@ useEffect(() => {
             ))}
             {/* Resume Download */}
             <a
-              href="/resume.pdf"
-              download="Yu-Yu_Chiang_Resume.pdf"
+              href="/YuYuChiang_Resume_L.pdf"
+              download="YuYuChiang_Resume_L.pdf"
               className="resume-nav-button"
               aria-label="Download Resume"
               title="Download Resume"
