@@ -1,5 +1,5 @@
 
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import VortexImg from "../assets/shaderfinal.png";
 export default function OpenGL() {
   return (

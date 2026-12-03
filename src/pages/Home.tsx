@@ -1,80 +1,92 @@
 import { Sun, Moon, Download } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
-import HeadImg from "../assets/capybara.JPG";
+import { Link } from "react-router-dom";
+const HeadImg = "/capybara.JPG";
 
 type Category = "All" | "Software" | "AI/ML" | "Graphics";
 
-const projects: {title:string; description:string; tech:string; category:Exclude<Category,"All">; path:string}[] = [
-  { title: "Online Weather Prediction", description: "Online learning for umbrella and clothing-layer predictions under concept drift.", tech: "Python · scikit-learn · Online ML", category: "AI/ML", path: "/projects/weather-ml"},
-  { title: "Full-Stack Portfolio", description: "Dockerized React and FastAPI application with SQLAlchemy and MySQL.", tech: "React · FastAPI · MySQL · Docker", category: "Software", path: "/projects/fullstack" },
-  { title: "Document RAG System", description: "PDF upload, text extraction and chunking; retrieval capabilities are in development.", tech: "Python · FastAPI · PyMuPDF", category: "AI/ML", path: "/projects/rag" },
-  { title: "OpenGL Graphics", description: "GPU rendering and programmable shader-based visual effects.", tech: "OpenGL · GLSL · Rendering", category: "Graphics", path: "/projects/opengl" },
+const projects: {title:string; description:string; tech:string; category:Exclude<Category,"All">; path:string; monogram:string}[] = [
+  { title: "Online Weather Prediction", description: "Online learning for umbrella and clothing-layer predictions under concept drift.", tech: "Python · scikit-learn · Online ML", category: "AI/ML", path: "/projects/weather-ml", monogram: "ML"},
+  { title: "Full-Stack Portfolio", description: "Dockerized React and FastAPI application with SQLAlchemy and MySQL.", tech: "React · FastAPI · MySQL · Docker", category: "Software", path: "/projects/fullstack", monogram: "FS" },
+  { title: "Document RAG System", description: "PDF upload, text extraction and chunking; retrieval capabilities are in development.", tech: "Python · FastAPI · PyMuPDF", category: "AI/ML", path: "/projects/rag", monogram: "RAG" },
+  { title: "OpenGL Graphics", description: "GPU rendering and programmable shader-based visual effects.", tech: "OpenGL · GLSL · Rendering", category: "Graphics", path: "/projects/opengl", monogram: "GL" },
 ];
-const scrollToSection = (id: string) => {
-  document.getElementById(id)?.scrollIntoView({
-    behavior: "smooth",
-  });
-
-  setMenuOpen(false);
+type HomeProps = {
+  dark: boolean;
+  setDark: (value: boolean) => void;
 };
-export default function Home() {
+
+
+export default function Home({ dark, setDark }: HomeProps) {
   const [filter, setFilter] = useState<Category>("All");
-  const [dark, setDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const filtered = projects.filter(p => filter === "All" || p.category === filter);
 
-useEffect(() => {
-  const sectionIds = [
-    "home",
-    "projects",
-    "about",
-    "experience",
-    "skills",
-    "education",
-    "contact",
-  ];
+  const filtered = projects.filter(
+    (p) => filter === "All" || p.category === filter
+  );
 
-  const updateActiveSection = () => {
-    // Account for the sticky navigation bar.
-    const offset = 130;
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth",
+    });
 
-    let current = "home";
+    setMenuOpen(false);
+  };
 
-    for (const id of sectionIds) {
-      const section = document.getElementById(id);
+  useEffect(() => {
+    const sectionIds = [
+      "home",
+      "projects",
+      "about",
+      "experience",
+      "skills",
+      "education",
+      "contact",
+    ];
 
-      if (section && section.getBoundingClientRect().top <= offset) {
-        current = id;
+    const updateActiveSection = () => {
+      const offset = 130;
+      let current = "home";
+
+      for (const id of sectionIds) {
+        const section = document.getElementById(id);
+
+        if (
+          section &&
+          section.getBoundingClientRect().top <= offset
+        ) {
+          current = id;
+        }
       }
-    }
 
-    // Highlight the final section at the bottom of the page.
-    const atBottom =
-      window.innerHeight + window.scrollY >=
-      document.documentElement.scrollHeight - 5;
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 5;
 
-    if (atBottom) {
-      current = "contact";
-    }
+      if (atBottom) {
+        current = "contact";
+      }
 
-    setActiveSection(current);
-  };
+      setActiveSection(current);
+    };
 
-  window.addEventListener("scroll", updateActiveSection, {
-    passive: true,
-  });
+    window.addEventListener("scroll", updateActiveSection, {
+      passive: true,
+    });
 
-  window.addEventListener("resize", updateActiveSection);
+    window.addEventListener("resize", updateActiveSection);
 
-  updateActiveSection();
+    updateActiveSection();
 
-  return () => {
-    window.removeEventListener("scroll", updateActiveSection);
-    window.removeEventListener("resize", updateActiveSection);
-  };
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, []);
+
+  // 保留原本的 return (...) JSX
+
 
 
   return (

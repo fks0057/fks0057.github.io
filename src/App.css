@@ -1,326 +1,37 @@
-
-/* Full width application */
+/* ==========================================================
+   1. GLOBAL
+   ========================================================== */
 :root {
   font-family: Arial, sans-serif;
   color: #222222;
-  background-color: #ffffff;
+  background: #fff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
 
-html,
-body {
+html, body {
+  width: 100%;
+  min-height: 100%;
   margin: 0;
   padding: 0;
-  min-height: 100%;
-  width: 100%;
 }
 
-/* Home */
-
-/* ==================================
-   HERO SECTION
-================================== */
-
-/* Left: Introduction
-   Right: Capybara + Quick Facts */
-.portfolio-theme .hero-section {
-  display: grid;
-  grid-template-columns:
-    minmax(0, 1fr)
-    minmax(0, 1.15fr);
-  align-items: center;
-  gap: 40px;
-  padding: 60px 0;
-}
-
-/* Introduction */
-.hero-copy {
-  min-width: 0;
-  text-align: left;
-}
-
-/* Capybara + Quick Facts */
-.hero-media {
-  display: grid;
-  grid-template-columns:
-    200px minmax(0, 1fr);
-  align-items: center;
-  gap: 24px;
-  min-width: 0;
-}
-
-/* Capybara */
-.hero-media .hero-image {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-}
-
-.hero-media .hero-image img {
-  display: block;
-  width: 200px;
-  max-width: 100%;
-  height: auto;
-  border-radius: 12px;
-  object-fit: contain;
-}
-
-/* Quick Facts Container */
-.portfolio-theme .hero-media .quick-facts {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  min-width: 0;
-  background: transparent;
-  padding: 0;
-}
-
-/* Each Fact Card */
-.portfolio-theme .hero-media .quick-facts > div {
-  min-width: 0;
-  padding: 14px 16px;
-
-  background-color: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-}
-
-/* Fact Title */
-.hero-media .quick-facts strong {
-  display: block;
-  font-size: 16px;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-
-/* Fact Description */
-.hero-media .quick-facts small {
-  display: block;
-  font-size: 13px;
-  margin-top: 4px;
-}
-
-/* Tablet */
-@media (max-width: 1000px) {
-  .portfolio-theme .hero-section {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .hero-media {
-    grid-template-columns: 200px minmax(0, 1fr);
-  }
-}
-
-/* Mobile */
-@media (max-width: 560px) {
-  .hero-media {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-media .hero-image img {
-    width: 180px;
-  }
-
-  .portfolio-theme .hero-section {
-    padding: 32px 0;
-  }
-}
-
-
-/* Home Button at the End of Each Section */
-.portfolio-theme .section-home-button {
-  display: block;
-  margin: 32px 0 0 auto;
-  padding: 10px 20px;
-
-  background-color: #1e3a8a; /* Dark blue */
-  color: #ffffff;            /* White text */
-
-  border: 2px solid #2563eb;
-  border-radius: 10px;
-
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-
-  transition: background-color 0.2s, transform 0.2s;
-}
-
-/* Hover effect */
-.portfolio-theme .section-home-button:hover {
-  background-color: #2563eb;
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
-/* Keyboard accessibility */
-.portfolio-theme .section-home-button:focus-visible {
-  outline: 3px solid #60a5fa;
-  outline-offset: 3px;
-}
-
-/* Project Cards */
-.projects {
-  margin-top: 50px;
-  padding: 20px 0;
-}
-
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 24px;
-}
-
-
-
-.project-tech {
-  color: #64748b;
-  font-size: 14px;
-}
-
-@media (max-width: 650px) {
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.project-card {
-  display: block;
-  padding: 24px;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  text-decoration: none;
-  color: #222222;
-  text-align: left;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.project-card h3 {
-  color: #2563eb;
-  font-size: 22px;
-}
-
-.project-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-}
-
-/* Project Details */
-.project-detail {
-  max-width: 900px;
-  min-height: 100vh;
-  margin: 0 auto;
-  padding: 30px 20px;
-
-  background-color: #ffffff;
-  color: #222222;
-  text-align: left;
-}
-
-/* Headings */
-.project-detail h1,
-.project-detail h2,
-.project-detail h3 {
-  color: #2563eb;
-}
-
-/* Paragraphs and other content */
-.project-detail p,
-.project-detail li,
-.project-detail strong,
-.project-detail span,
-.project-detail blockquote,
-.project-detail small {
-  color: #222222;
-}
-
-/* Links */
-.project-detail a {
-  color: #2563eb;
-}
-
-/* GitHub button */
-.project-detail a.github-link {
-  background-color: #2563eb;
-  color: #ffffff;
-}
-
-.project-detail a.github-link:hover {
-  background-color: #1d4ed8;
-  color: #ffffff;
-}
-
-/* OpenGL Final Project Screenshots */
-.graphics-figure {
-  margin: 24px 0;
-  text-align: center;
-}
-
-.graphics-screenshot {
-  display: block;
-  width: 100%;
-  max-width: 800px;
-  height: auto;
-  margin: 0 auto;
-  border: 2px solid #2563eb;
-  border-radius: 12px;
-}
-
-.graphics-figure figcaption {
-  margin-top: 10px;
-  color: #64748b;
-  font-size: 14px;
-}
-
-.back-link {
-  display: inline-block;
-  margin: 20px 0;
-  color: #2563eb;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.back-link:hover {
-  text-decoration: underline;
-}
-.github-link {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 12px 20px;
-  background-color: #2563eb;
-  color: white;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: background-color 0.2s;
-}
-
-.github-link:hover {
-  background-color: #1d4ed8;
-  color: white;
-}
-
-
-/* ===== LIGHT MODE ===== */
+/* ==========================================================
+   2. THEME: LIGHT / DARK
+   ========================================================== */
 .portfolio-theme {
   --page-bg: #ffffff;
   --card-bg: #f7f6fe;
   --text-color: #222222;
   --heading-color: #2563eb;
   --border-color: #e2e8f0;
-
-  background-color: var(--page-bg);
-  color: var(--text-color);
-  min-height: 100vh;
   width: 100%;
-  transition: background-color 0.25s, color 0.25s;
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text-color);
+  transition: background-color .25s, color .25s;
 }
 
-/* ===== DARK MODE ===== */
 .portfolio-theme.portfolio-dark {
   --page-bg: #121826;
   --card-bg: #1e293b;
@@ -329,7 +40,6 @@ body {
   --border-color: #334155;
 }
 
-/* Main page sections */
 .portfolio-theme .site-header,
 .portfolio-theme .site-main,
 .portfolio-theme .hero-section,
@@ -340,7 +50,6 @@ body {
   border-color: var(--border-color);
 }
 
-/* Cards and information blocks */
 .portfolio-theme .portfolio-card,
 .portfolio-theme .project-card,
 .portfolio-theme .education-card,
@@ -353,71 +62,84 @@ body {
   color: var(--text-color);
 }
 
-/* Main text */
 .portfolio-theme p,
 .portfolio-theme li,
 .portfolio-theme span,
 .portfolio-theme strong,
 .portfolio-theme small,
-.portfolio-theme blockquote {
-  color: var(--text-color);
-}
+.portfolio-theme blockquote { color: var(--text-color); }
 
-/* Headings */
 .portfolio-theme h1,
 .portfolio-theme h2,
-.portfolio-theme h3 {
-  color: var(--heading-color);
-}
+.portfolio-theme h3 { color: var(--heading-color); }
 
-/* Navigation */
-.portfolio-theme .nav-scroll-link,
-.portfolio-theme .theme-toggle {
-  color: var(--text-color);
-}
-
-/* Keep section titles and rounded borders in sync */
 .portfolio-theme .section-number-title {
   color: var(--heading-color);
   border-color: var(--heading-color);
 }
+.portfolio-theme .section-divider { background-color: var(--heading-color); }
 
-.portfolio-theme .section-divider {
-  background-color: var(--heading-color);
-}
-
-/* Project filters */
-.portfolio-theme .project-filters button {
-  color: var(--text-color);
-  border-color: var(--border-color);
-  background-color: var(--card-bg);
-}
-
-.portfolio-theme .project-filters button[aria-pressed="true"] {
-  background-color: var(--heading-color);
-  color: #ffffff;
-}
-
-/* ===== Layout & Navbar ===== */
+/* ==========================================================
+   3. SHARED LAYOUT / SECTION CONTROLS
+   ========================================================== */
 .portfolio-theme .site-main,
 .portfolio-theme .site-nav {
   width: min(100% - 48px, 1200px);
   margin-inline: auto;
 }
 
+.site-section, .hero-section { scroll-margin-top: 100px; }
+
+.section-number-title {
+  margin: 0 0 16px;
+  padding: 16px 24px;
+  border: 2px solid #2563eb;
+  border-radius: 15px;
+  color: #2563eb;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-align: left;
+}
+
+.portfolio-theme .section-home-button {
+  display: block;
+  margin: 32px 0 0 auto;
+  padding: 10px 20px;
+  border: 2px solid #2563eb;
+  border-radius: 10px;
+  background: #1e3a8a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .2s, transform .2s;
+}
+.portfolio-theme .section-home-button:hover {
+  background: #2563eb;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.portfolio-theme .section-home-button:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/* ==========================================================
+   4. NAVBAR: DESKTOP / COLORS / ICONS
+   ========================================================== */
 .portfolio-theme .site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
   width: 100%;
-  background: var(--page-bg);
   border-bottom: 1px solid var(--border-color);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
 }
 
 .portfolio-theme .site-nav {
-  display: flex;
   position: relative;
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: clamp(4px, 1vw, 20px);
@@ -432,101 +154,318 @@ body {
   width: 42px;
   height: 42px;
   padding: 0;
-  margin-right: auto;
+  margin-right: 0;
   flex-shrink: 0;
-  background: #ffffff;
-  color: #2563eb;
   border: 1px solid #2563eb;
   border-radius: 10px;
+  background: #fff;
+  color: #2563eb;
   cursor: pointer;
 }
-
 .portfolio-theme .theme-toggle:hover { background: #dbeafe; }
 .portfolio-theme .theme-toggle svg { width: 22px; height: 22px; flex-shrink: 0; }
 
-.portfolio-theme .nav-links {
+.portfolio-theme .nav-title {
   order: 1;
+  position: static;
+  transform: none;
+  margin: 0 16px;
+  color: var(--heading-color);
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.portfolio-theme .nav-links {
+  order: 2;
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  gap: clamp(3px, .8vw, 16px);
   flex-wrap: nowrap;
-  gap: clamp(3px, 0.8vw, 16px);
   min-width: 0;
+  margin-left: auto;
 }
 
+/* Light theme: normal, hover, active */
 .portfolio-theme .nav-scroll-link {
-  font-size: clamp(9px, 1vw, 14px);
-  padding: clamp(4px, 0.6vw, 8px) clamp(4px, 0.8vw, 12px);
-  color: var(--text-color);
-  white-space: nowrap;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-}
-
-.portfolio-theme .nav-scroll-link.nav-active {
-  background: #2563eb;
-  color: #ffffff;
-  border: 2px solid #1e40af;
+  padding: clamp(4px, .6vw, 8px) clamp(4px, .8vw, 12px);
+  border: 1px solid #93c5fd;
   border-radius: 8px;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: clamp(9px, 1vw, 14px);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.portfolio-theme .nav-scroll-link:hover {
+  background: #2563eb;
+  color: #fff;
+}
+.portfolio-theme .nav-scroll-link.nav-active {
+  border: 2px solid #1e40af;
+  background: #1e40af;
+  color: #fff;
   font-weight: 700;
 }
 
+/* Dark theme: normal, hover, active */
 .portfolio-theme.portfolio-dark .nav-scroll-link,
 .portfolio-theme.portfolio-dark .theme-toggle {
-  background: #1e3a8a;
-  color: #ffffff;
   border: 1px solid #2563eb;
   border-radius: 8px;
+  background: #1e3a8a;
+  color: #fff;
 }
-
+.portfolio-theme.portfolio-dark .nav-scroll-link { border-color: #60a5fa; }
 .portfolio-theme.portfolio-dark .nav-scroll-link:hover,
-.portfolio-theme.portfolio-dark .theme-toggle:hover { background: #2563eb; }
-
+.portfolio-theme.portfolio-dark .theme-toggle:hover {
+  background: #2563eb;
+  color: #fff;
+}
 .portfolio-theme.portfolio-dark .nav-scroll-link.nav-active {
+  border-color: #93c5fd;
   background: #60a5fa;
   color: #121826;
-  border-color: #93c5fd;
 }
 
-.portfolio-theme .mobile-menu-toggle { display: none; }
+.portfolio-theme .mobile-menu-toggle { order: 3; display: none; }
 
-.site-section, .hero-section { scroll-margin-top: 100px; }
+/* ==========================================================
+   5. HERO: INTRO / CAPYBARA / QUICK FACTS
+   ========================================================== */
+.portfolio-theme .hero-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 40px;
+  padding: 60px 0;
+}
+.hero-copy { min-width: 0; text-align: left; }
+.hero-media {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+.hero-media .hero-image {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.hero-media .hero-image img {
+  display: block;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+.portfolio-theme .hero-media .quick-facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+}
+.portfolio-theme .hero-media .quick-facts > div {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+.hero-media .quick-facts strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.hero-media .quick-facts small { display: block; margin-top: 4px; font-size: 13px; }
 
-.section-number-title {
-  font-size: 30px;
-  font-weight: 800;
-  color: #2563eb;
+/* ==========================================================
+   6. PROJECTS: CARDS / FILTERS
+   ========================================================== */
+.projects { margin-top: 50px; padding: 20px 0; }
+.project-grid, .portfolio-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.project-grid { margin-top: 24px; }
+.portfolio-project-grid { width: 100%; }
+.project-tech { color: #64748b; font-size: 14px; }
+.project-card {
+  display: block;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #222222;
+  text-align: left;
+  text-decoration: none;
+  transition: transform .2s, box-shadow .2s;
+}
+.project-card h3 { color: #2563eb; font-size: 22px; }
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+.portfolio-theme .portfolio-card {
+  box-sizing: border-box;
+  padding: 24px;
   border: 2px solid #2563eb;
   border-radius: 15px;
-  padding: 16px 24px;
-  text-align: left;
-  margin: 0 0 16px;
-  letter-spacing: 0.5px;
+  background: var(--card-bg);
+  transition: transform .2s, box-shadow .2s;
+}
+.portfolio-theme.portfolio-dark .portfolio-card { border-color: #60a5fa; }
+.portfolio-theme .portfolio-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(37,99,235,.2);
+}
+.portfolio-project-grid .portfolio-card { width: 100%; box-sizing: border-box; }
+.portfolio-theme .project-filters button {
+  border-color: var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-color);
+}
+.portfolio-theme .project-filters button[aria-pressed="true"] {
+  background: var(--heading-color);
+  color: #fff;
 }
 
-/* Tablet & mobile: collapse the navigation into one menu icon. */
+/* ==========================================================
+   7. PROJECT DETAIL PAGES / OPENGL SCREENSHOT
+   ========================================================== */
+.project-detail {
+  max-width: 900px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 30px 20px;
+  background: #fff;
+  color: #222222;
+  text-align: left;
+}
+.project-detail h1, .project-detail h2, .project-detail h3 { color: #091632; }
+.project-detail p, .project-detail li, .project-detail strong,
+.project-detail span, .project-detail blockquote, .project-detail small { color: #222222; }
+.project-detail a, .back-link { color: #2563eb; }
+.back-link {
+  display: inline-block;
+  margin: 20px 0;
+  text-decoration: none;
+  font-weight: bold;
+}
+.back-link:hover { text-decoration: underline; }
+.github-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color .2s;
+}
+.project-detail a.github-link { background: #2563eb; color: #fff; }
+.github-link:hover, .project-detail a.github-link:hover {
+  background: #1d4ed8;
+  color: #fff;
+}
+.graphics-figure { margin: 24px 0; text-align: center; }
+.graphics-screenshot {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  margin: 0 auto;
+  border: 2px solid #2563eb;
+  border-radius: 12px;
+}
+.graphics-figure figcaption { margin-top: 10px; color: #64748b; font-size: 14px; }
+
+/* ==========================================================
+   8. EXPERIENCE / EDUCATION
+   ========================================================== */
+.portfolio-theme .experience-heading,
+.portfolio-theme .education-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.portfolio-theme .experience-heading { gap: 16px; }
+.portfolio-theme .education-heading { gap: 20px; }
+.portfolio-theme .experience-heading h3,
+.portfolio-theme .education-heading h3 { margin: 0; }
+.portfolio-theme .education-heading h3 { flex: 1; min-width: 0; }
+.portfolio-theme .experience-date {
+  color: var(--text-color);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.portfolio-theme .education-heading .experience-date {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.portfolio-theme .experience-organization {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--heading-color);
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.portfolio-theme .experience-heading h3 { color: #000; }
+.portfolio-theme.portfolio-dark .experience-heading h3 { color: #c2deff; }
+
+/* ==========================================================
+   9. RESUME DOWNLOAD
+   ========================================================== */
+.portfolio-theme .resume-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .2s;
+}
+.portfolio-theme .resume-download:hover { background: #1e40af; color: #fff; }
+
+/* ==========================================================
+   10. RESPONSIVE: TABLET / PHONE
+   ========================================================== */
 @media (max-width: 1050px) {
   .portfolio-theme .site-nav { gap: 12px; }
-
   .portfolio-theme .mobile-menu-toggle {
-    order: 2;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-left: auto;
     width: 42px;
     height: 42px;
+    margin-left: auto;
     padding: 0;
     flex-shrink: 0;
-    background: #1e3a8a;
-    color: #ffffff;
     border: 1px solid #2563eb;
     border-radius: 8px;
+    background: #1e3a8a;
+    color: #fff;
     font-size: 25px;
     cursor: pointer;
   }
-
   .portfolio-theme .mobile-menu-toggle:hover { background: #2563eb; }
-
   .portfolio-theme .nav-links {
     display: none;
     position: absolute;
@@ -536,17 +475,15 @@ body {
     width: min(260px, calc(100vw - 32px));
     box-sizing: border-box;
     padding: 12px;
-    background: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    background: var(--card-bg);
+    box-shadow: 0 8px 24px rgba(0,0,0,.15);
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
   }
-
   .portfolio-theme .nav-links.nav-links-open { display: flex; }
-
   .portfolio-theme .nav-links .nav-scroll-link {
     display: block;
     width: 100%;
@@ -557,182 +494,84 @@ body {
   }
 }
 
-/* Xperia 5 V and other narrow phones */
+@media (max-width: 1000px) {
+  .portfolio-theme .hero-section { grid-template-columns: 1fr; gap: 28px; }
+}
+
+@media (max-width: 650px) {
+  .project-grid, .portfolio-project-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .portfolio-theme .experience-heading { flex-wrap: wrap; gap: 6px; }
+  .portfolio-theme .education-heading { flex-wrap: wrap; gap: 8px; }
+}
+
+@media (max-width: 560px) {
+  .hero-media { grid-template-columns: 1fr; }
+  .hero-media .hero-image img { width: 180px; }
+  .portfolio-theme .hero-section { padding: 32px 0; }
+}
+
 @media (max-width: 400px) {
   .portfolio-theme .site-nav { width: calc(100% - 24px); }
 }
 
-/* Project Card Borders */
-.portfolio-theme .portfolio-card {
-  border: 2px solid #2563eb;
-  border-radius: 15px;
-  padding: 24px;
-  background-color: var(--card-bg);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
+/* ========================================
+   PROJECT PAGES - LIGHT / DARK MODE
+======================================== */
 
-/* Dark Mode */
-.portfolio-theme.portfolio-dark .portfolio-card {
-  border-color: #60a5fa;
-}
-
-/* Hover Effect */
-.portfolio-theme .portfolio-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
-}
-
-/* Project Cards: 2 cards per row */
-.portfolio-project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  width: 100%;
-}
-
-/* Make cards fill their grid cells */
-.portfolio-project-grid .portfolio-card {
-  width: 100%;
-  box-sizing: border-box;
-}
-
-/* Mobile: 1 card per row */
-@media (max-width: 650px) {
-  .portfolio-project-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Experience title and date on the same line */
-.portfolio-theme .experience-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.portfolio-theme .experience-heading h3 {
-  margin: 0;
-}
-
-.portfolio-theme .experience-date {
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
+.project-page-shell {
+  min-height: 100vh;
+  background-color: var(--page-bg);
   color: var(--text-color);
 }
 
-/* Smaller screens */
-@media (max-width: 600px) {
-  .portfolio-theme .experience-heading {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-}
-
-/* Experience organization name */
-.portfolio-theme .experience-organization {
-  display: block;
-  font-family: Arial, sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--heading-color);
-  line-height: 1.5;
-  margin-bottom: 12px;
-}
-
-/* Light Mode */
-.portfolio-theme .experience-heading h3 {
-  color: #000000;
-}
-
-/* Dark Mode */
-.portfolio-theme.portfolio-dark .experience-heading h3 {
-  color: #c2deff;
-}
-
-.portfolio-theme .resume-download {
-  display: inline-flex;
+/* Theme switcher at top right */
+.project-page-shell .project-theme-bar {
+  display: flex;
+  justify-content: flex-end;
   align-items: center;
-  justify-content: center;
-  padding: 12px 20px;
-  margin-top: 16px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--page-bg);
+}
 
+/* Project page background and text */
+.project-page-shell .project-detail {
+  background-color: var(--page-bg);
+  color: var(--text-color);
+}
+
+/* Titles */
+.project-page-shell .project-detail h1,
+.project-page-shell .project-detail h2,
+.project-page-shell .project-detail h3 {
+  color: var(--heading-color);
+}
+
+/* Paragraphs and other text */
+.project-page-shell .project-detail p,
+.project-page-shell .project-detail li,
+.project-page-shell .project-detail span,
+.project-page-shell .project-detail strong,
+.project-page-shell .project-detail small,
+.project-page-shell .project-detail blockquote {
+  color: var(--text-color);
+}
+
+/* Links */
+.project-page-shell .project-detail a:not(.github-link) {
+  color: var(--heading-color);
+}
+
+/* GitHub buttons always have white text */
+.project-page-shell .project-detail .github-link {
   background-color: #2563eb;
   color: #ffffff;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: 700;
-  transition: background-color 0.2s;
 }
 
-.portfolio-theme .resume-download:hover {
-  background-color: #1e40af;
+.project-page-shell .project-detail .github-link:hover {
+  background-color: #1d4ed8;
   color: #ffffff;
-}
-
-/* Navbar layout */
-.portfolio-theme .site-nav {
-  position: relative;
-}
-
-/* Center website name */
-.portfolio-theme .nav-title {
-  position: static;
-  transform: none;
-
-  margin: 0 16px;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--heading-color);
-  white-space: nowrap;
-  text-align: left;
-}
-/* Navbar: Theme button → Name → Navigation */
-.portfolio-theme .theme-toggle {
-  order: 0;
-  margin-right: 0;
-}
-
-.portfolio-theme .nav-title {
-  order: 1;
-}
-
-.portfolio-theme .nav-links {
-  order: 2;
-  margin-left: auto;
-}
-
-.portfolio-theme .mobile-menu-toggle {
-  order: 3;
-}
-
-/* Education: School left, Date right */
-.portfolio-theme .education-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.portfolio-theme .education-heading h3 {
-  margin: 0;
-  flex: 1;
-  min-width: 0;
-}
-
-.portfolio-theme .education-heading .experience-date {
-  margin-left: auto;
-  flex-shrink: 0;
-  white-space: nowrap;
-  font-size: 14px;
-  color: var(--text-color);
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  .portfolio-theme .education-heading {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
 }
