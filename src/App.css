@@ -706,3 +706,33 @@ body {
 .portfolio-theme .mobile-menu-toggle {
   order: 3;
 }
+
+/* Education: School left, Date right */
+.portfolio-theme .education-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.portfolio-theme .education-heading h3 {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.portfolio-theme .education-heading .experience-date {
+  margin-left: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--text-color);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .portfolio-theme .education-heading {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

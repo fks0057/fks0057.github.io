@@ -338,8 +338,30 @@ useEffect(() => {
             05 / Education
           </h2>
           <h2>Academic background</h2>
-          <div className="education-card"><h3>● Oregon State University</h3><p>Master of Engineering in Computer Science</p></div>
-          <div className="education-card"><h3>● Chung Cheng Institute of Technology, National Defense University, Taiwan</h3><p>Bachelor of Engineering in Computer Science</p></div>
+            <div className="education-card">
+              <div className="education-heading">
+                <h3>
+                  ● Chung Cheng Institute of Technology,
+                  National Defense University, Taiwan
+                </h3>
+                <span className="experience-date">
+                  July 2010 – July 2014
+                </span>
+              </div>
+
+              <p>Bachelor of Engineering in Computer Science</p>
+            </div>
+            <div className="education-card">
+              <div className="education-heading">
+                <h3>● Oregon State University</h3>
+                <span className="experience-date">
+                  August 2024 – Present
+                </span>
+              </div>
+
+              <p>Master of Engineering in Computer Science</p>
+            </div>
+         
         </section>
         <hr className="section-divider" />
         <section className="site-section" id="contact">
