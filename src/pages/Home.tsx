@@ -85,7 +85,7 @@ export default function Home({ dark, setDark }: HomeProps) {
     };
   }, []);
 
-  // 保留原本的 return (...) JSX
+  
 
 
 
@@ -348,8 +348,7 @@ export default function Home({ dark, setDark }: HomeProps) {
           {/* Education */}
           <h2 className="section-number-title">
             05 / Education
-          </h2>
-          <h2>Academic background</h2>
+          </h2>          
             <div className="education-card">
               <div className="education-heading">
                 <h3>
