@@ -1,15 +1,15 @@
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon, Download } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import HeadImg from "../assets/capybara.JPG";
 
 type Category = "All" | "Software" | "AI/ML" | "Graphics";
 
-const projects: {title:string; description:string; tech:string; category:Exclude<Category,"All">; path:string; monogram:string}[] = [
-  { title: "Online Weather Prediction", description: "Online learning for umbrella and clothing-layer predictions under concept drift.", tech: "Python · scikit-learn · Online ML", category: "AI/ML", path: "/projects/weather-ml", monogram: "ML" },
-  { title: "Full-Stack Portfolio", description: "Dockerized React and FastAPI application with SQLAlchemy and MySQL.", tech: "React · FastAPI · MySQL · Docker", category: "Software", path: "/projects/fullstack", monogram: "FS" },
-  { title: "Document RAG System", description: "PDF upload, text extraction and chunking; retrieval capabilities are in development.", tech: "Python · FastAPI · PyMuPDF", category: "AI/ML", path: "/projects/rag", monogram: "RAG" },
-  { title: "OpenGL Graphics", description: "GPU rendering and programmable shader-based visual effects.", tech: "OpenGL · GLSL · Rendering", category: "Graphics", path: "/projects/opengl", monogram: "GL" },
+const projects: {title:string; description:string; tech:string; category:Exclude<Category,"All">; path:string}[] = [
+  { title: "Online Weather Prediction", description: "Online learning for umbrella and clothing-layer predictions under concept drift.", tech: "Python · scikit-learn · Online ML", category: "AI/ML", path: "/projects/weather-ml"},
+  { title: "Full-Stack Portfolio", description: "Dockerized React and FastAPI application with SQLAlchemy and MySQL.", tech: "React · FastAPI · MySQL · Docker", category: "Software", path: "/projects/fullstack" },
+  { title: "Document RAG System", description: "PDF upload, text extraction and chunking; retrieval capabilities are in development.", tech: "Python · FastAPI · PyMuPDF", category: "AI/ML", path: "/projects/rag" },
+  { title: "OpenGL Graphics", description: "GPU rendering and programmable shader-based visual effects.", tech: "OpenGL · GLSL · Rendering", category: "Graphics", path: "/projects/opengl" },
 ];
 const scrollToSection = (id: string) => {
   document.getElementById(id)?.scrollIntoView({
@@ -90,6 +90,7 @@ useEffect(() => {
           >
             {dark ? <Sun size={22} /> : <Moon size={22} />}
           </button>
+          <h2>Yu-Yu Chiang</h2>
           <button
           type="button"
           className="mobile-menu-toggle"
@@ -124,10 +125,23 @@ useEffect(() => {
           >
             {item.label}
           </button>
+          
             ))}
+            {/* Resume Download */}
+            <a
+              href="/resume.pdf"
+              download="Yu-Yu_Chiang_Resume.pdf"
+              className="resume-nav-button"
+              aria-label="Download Resume"
+              title="Download Resume"
+            >
+              Resume <Download size={20} />
+            </a>
           </div>
 
         </nav>
+                    {/* Resume Download */}
+
       </header>
 
       <main id="main-content" className="site-main">
@@ -181,7 +195,7 @@ useEffect(() => {
             with interests in full-stack development,
             data-driven applications, and practical problem solving.
           </p>
-
+          
           <div className="hero-actions">
 
             <a
@@ -192,6 +206,7 @@ useEffect(() => {
             >
               GitHub profile ↗
             </a>
+
           </div>
 
           <div className="tracks">
@@ -237,8 +252,15 @@ useEffect(() => {
           </h2>
           
           <h2>Engineering with purpose.</h2>
-          <p>I am a Computer Science graduate student at Oregon State University. I enjoy connecting algorithms, software architecture, and usable interfaces to build projects that solve practical problems.</p>
-          <blockquote>Understand the problem. Build thoughtfully. Test what matters.</blockquote>
+          <p>
+            Organized and dedicatedcomputer science graduatestudent at Oregon State University pursuing a master\’s degree
+          with a strong foundation in application development and collaboration. Completed course work in Computer Graphics
+          and Database Management, complemented by hands on experience through academic projects. Proficient in multiple
+          programming languages and environments, ready to leverage solid skills in implementation and development as a
+          Software Engineer Eager to contribute to team success while demonstrating exceptional problem solving, teamwork,
+          and time management abilities in an entry-level Staff Officer position within the TWN military sector.
+          </p>
+          <blockquote>Understand the problem | Build thoughtfully | Test what matters</blockquote>
         </section>
 
         <section className="site-section" id="experience">
@@ -247,16 +269,61 @@ useEffect(() => {
           <h2 className="section-number-title">
             03 / Experience
           </h2>
-          
-          <div className="timeline-item"><span>Graduate work</span><div><h3>● Oregon State University</h3><p>Software engineering, machine learning, computer graphics, and systems projects. Add verified work experience here as your portfolio develops.</p></div></div>
-        </section>
+          {/* Military Experience */}
+            <div className="timeline-item">
+              <span className="experience-organization">
+                Information Communication Electronic Force,
+                Ministry of National Defense (ICEF, MND)
+              </span>
 
+              <div className="experience-heading">
+                <h3>● Staff Officer</h3>
+                <span className="experience-date">
+                  July 2014 – July 2024
+                </span>
+              </div>
+
+              <p>
+                - Completed cybersecurity training in 2019,
+                gaining foundational knowledge of Python
+                and cybersecurity.
+              </p>
+              <p>
+                - Supported communication between U.S.
+                and Taiwanese officials to facilitate
+                collaboration.
+              </p>
+            </div>
+
+            {/* Graduate Work */}
+            <div className="timeline-item">
+              <span className="experience-organization">
+                 Oregon State University
+              </span>
+
+              <div className="experience-heading">
+                <h3>● Graduate Student in Master of Engineering on Computer Science</h3>
+                <span className="experience-date">
+                  August 2024 – Present
+                </span>
+              </div>
+
+              <p>
+                - Software engineering, machine learning,
+                computer graphics, and systems projects.
+              </p>
+              <p>
+                - Relevant Coursework: Database Management, Computer Graphics, Machine Learning, Deep Learning,
+                Algorithms.
+              </p>
+            </div>
+        </section>
+        <hr className="section-divider" />
         <section className="site-section" id="skills">
           {/* Skills */}
           <h2 className="section-number-title">
             04 / Technical skills
           </h2>
-          <hr className="section-divider" /><h2>Technical skills</h2>
           <div className="skills-grid">
             <div><h3>● Languages</h3><p>Python · C++ · Java · TypeScript · JavaScript · SQL</p></div>
             <div><h3>● Web & APIs</h3><p>React · Vite · FastAPI · REST APIs</p></div>
@@ -272,11 +339,13 @@ useEffect(() => {
           </h2>
           <h2>Academic background</h2>
           <div className="education-card"><h3>● Oregon State University</h3><p>Master of Engineering in Computer Science</p></div>
+          <div className="education-card"><h3>● Chung Cheng Institute of Technology, National Defense University, Taiwan</h3><p>Bachelor of Engineering in Computer Science</p></div>
         </section>
         <hr className="section-divider" />
         <section className="site-section" id="contact">
           <h2>Let's connect.</h2>
           <p>Interested in software engineering and AI/ML opportunities.</p>
+
           <a className="secondary-action" href="https://github.com/fks0057" target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a>
         </section>
       </main>

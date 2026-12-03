@@ -602,3 +602,107 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Experience title and date on the same line */
+.portfolio-theme .experience-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.portfolio-theme .experience-heading h3 {
+  margin: 0;
+}
+
+.portfolio-theme .experience-date {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-color);
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+  .portfolio-theme .experience-heading {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+/* Experience organization name */
+.portfolio-theme .experience-organization {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--heading-color);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+/* Light Mode */
+.portfolio-theme .experience-heading h3 {
+  color: #000000;
+}
+
+/* Dark Mode */
+.portfolio-theme.portfolio-dark .experience-heading h3 {
+  color: #c2deff;
+}
+
+.portfolio-theme .resume-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  margin-top: 16px;
+
+  background-color: #2563eb;
+  color: #ffffff;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+
+.portfolio-theme .resume-download:hover {
+  background-color: #1e40af;
+  color: #ffffff;
+}
+
+/* Navbar layout */
+.portfolio-theme .site-nav {
+  position: relative;
+}
+
+/* Center website name */
+.portfolio-theme .nav-title {
+  position: static;
+  transform: none;
+
+  margin: 0 16px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--heading-color);
+  white-space: nowrap;
+  text-align: left;
+}
+/* Navbar: Theme button → Name → Navigation */
+.portfolio-theme .theme-toggle {
+  order: 0;
+  margin-right: 0;
+}
+
+.portfolio-theme .nav-title {
+  order: 1;
+}
+
+.portfolio-theme .nav-links {
+  order: 2;
+  margin-left: auto;
+}
+
+.portfolio-theme .mobile-menu-toggle {
+  order: 3;
+}
