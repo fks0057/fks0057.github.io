@@ -43,6 +43,14 @@ export default function OpenGL() {
           </figcaption>
         </figure>
       </p>
+      <a
+        href="https://github.com/fks0057/Computer-Graphic"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="github-link"
+      >
+        View Source code on GitHub ↗
+      </a>
     </main>
   );
 }

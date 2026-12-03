@@ -16,7 +16,7 @@ function WeatherML() {
 
       <h2>Project Overview</h2>
       <p>
-        This project applies online machine learning to historical
+        This project uses online machine learning to historical
         weather data to predict whether an umbrella is needed and
         which clothing layer is appropriate.
       </p>

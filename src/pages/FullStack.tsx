@@ -9,17 +9,16 @@ export default function FullStack() {
       </Link>
 
       <h1>Full-Stack Portfolio</h1>
-      <p>React, TypeScript, FastAPI, MySQL, and Docker</p>
+      <p>React, TypeScript</p>
 
       <h2>Project Overview</h2>
       <p>
-        A containerized full-stack application combining a
-        React frontend, Python FastAPI backend, and MySQL
-        database.
+        A portfolio built with
+        React frontend.
       </p>
 
       <h2>Architecture</h2>
-      <p>React → REST API → FastAPI → SQLAlchemy → MySQL</p>
+      <p>React, Github</p>
 
       <h2>Key Features</h2>
       <ul>
